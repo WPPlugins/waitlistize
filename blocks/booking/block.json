@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "waitlistize/booking",
+  "version": "0.2.0",
+  "title": "Waitlistize service",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Display services from your connected Waitlistize account.",
+  "textdomain": "waitlistize",
+  "attributes": {
+    "connectionAccountId": {
+      "type": "number",
+      "default": 0
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "hu",
+        "en",
+        "de"
+      ],
+      "default": "auto"
+    },
+    "styleSource": {
+      "type": "string",
+      "enum": [
+        "inherit",
+        "service"
+      ],
+      "default": "inherit"
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": true
+    },
+    "serviceId": {
+      "type": "number",
+      "default": 0
+    },
+    "resourceSelector": {
+      "type": "string",
+      "enum": [
+        "hidden",
+        "optional"
+      ],
+      "default": "hidden"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "customClassName": false
+  },
+  "editorScript": "waitlistize-embeds-editor",
+  "style": "waitlistize-embeds"
+}
