@@ -110,7 +110,15 @@
 				language = snapshot.service.locale;
 				root.lang = language;
 				choose(focus);
-			} catch (error) { announce(error.data?.code === 'booking_default_resource' ? 'No active default resource is configured for this service.' : 'Unavailable. Please check the connection settings.'); }
+			} catch (error) {
+				const shell = root.closest('.waitlistize-public-embed[data-config]');
+				if (error.data?.code === 'booking_ticket' && shell && Date.now() - Number(shell.dataset.lastTicketRefresh || 0) > 5000) {
+					shell.dataset.lastTicketRefresh = String(Date.now());
+					document.dispatchEvent(new CustomEvent('waitlistize:reload', { detail: { root: shell } }));
+				} else {
+					announce(error.data?.code === 'booking_default_resource' ? 'No active default resource is configured for this service.' : 'Unavailable. Please check the connection settings.');
+				}
+			}
 			finally {
 				controls.forEach(([control, disabled]) => { if (control.isConnected) control.disabled = disabled; });
 				busy = false; root.removeAttribute('aria-busy');
@@ -285,5 +293,7 @@
 		}
 		load();
 	}
-	document.querySelectorAll('.waitlistize-booking[data-embed]').forEach(mount);
+	const mountAll = (scope = document) => scope.querySelectorAll('.waitlistize-booking[data-embed]').forEach(mount);
+	document.addEventListener('waitlistize:mount', (event) => mountAll(event.detail?.scope || document));
+	mountAll();
 })();

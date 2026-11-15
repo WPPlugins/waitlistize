@@ -10,7 +10,8 @@ use Waitlistize\Api\Services;
 
 final class Embeds {
 	public function register(): void {
-		wp_register_script( 'waitlistize-booking', plugins_url( 'assets/js/booking.js', WAITLISTIZE_FILE ), array(), WAITLISTIZE_VERSION . '-weekly-group', true );
+		wp_register_script( 'waitlistize-embeds-public', plugins_url( 'assets/js/embeds-public.js', WAITLISTIZE_FILE ), array( 'waitlistize-booking' ), WAITLISTIZE_VERSION . '-cache-safe', true );
+		wp_register_script( 'waitlistize-booking', plugins_url( 'assets/js/booking.js', WAITLISTIZE_FILE ), array(), WAITLISTIZE_VERSION . '-cache-safe', true );
 		wp_register_style( 'waitlistize-booking', plugins_url( 'assets/css/booking.css', WAITLISTIZE_FILE ), array(), WAITLISTIZE_VERSION . '-weekly-group' );
 		wp_register_script( 'waitlistize-embeds-editor', plugins_url( 'assets/js/embeds-editor.js', WAITLISTIZE_FILE ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ), WAITLISTIZE_VERSION . '-default-resource', true );
 		wp_set_script_translations( 'waitlistize-embeds-editor', 'waitlistize' );
@@ -24,7 +25,7 @@ final class Embeds {
 		wp_add_inline_script( 'waitlistize-embeds-editor', 'var WaitlistizeEmbedBlocks = ' . wp_json_encode( $metadata ) . ';', 'before' );
 		$renderer = new EmbedRenderer();
 		foreach ( array( 'booking', 'services' ) as $kind ) {
-			register_block_type( dirname( WAITLISTIZE_FILE ) . '/blocks/' . $kind, array( 'render_callback' => static fn ( $attributes ) => $renderer->render( $kind, $attributes ) ) );
+			register_block_type( dirname( WAITLISTIZE_FILE ) . '/blocks/' . $kind, array( 'render_callback' => static fn ( $attributes ) => $renderer->shell( $kind, $attributes ) ) );
 		}
 		add_shortcode( 'waitlistize', array( $renderer, 'shortcode' ) );
 	}

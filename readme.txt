@@ -4,7 +4,7 @@ Tags: booking, appointments, waitlist
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,10 +83,18 @@ WordPress installs available community language packs through its standard updat
 
 == Upgrade Notice ==
 
+= 0.2.1 =
+Fixes booking forms becoming unavailable when cached WordPress pages outlive a signed booking identifier. Existing connections and embed settings are preserved; no reconnect or cache-plugin configuration is required.
+
 = 0.2.0 =
 Adds native booking and read-only account administration. New connections request bookings:read. Existing grants and saved blocks remain unchanged; reconnect explicitly to enable the admin list. Requires integrated L1/L3/L4/L5 and configured-default-resource backend support.
 
 == Changelog ==
+
+= 0.2.1 =
+* Load service and booking embeds through fresh, non-cacheable public requests rather than embedding expiring booking identifiers in cached page HTML.
+* Refresh signed booking identifiers and existing access credentials when needed, without requiring account reconnection.
+* Retry temporary read-only loading failures while keeping booking submissions single-attempt.
 
 = 0.2.0 =
 * Native weekly single and group booking UI, backend default resource, consent and service redirect handling.

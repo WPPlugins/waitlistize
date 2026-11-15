@@ -11,11 +11,32 @@ use Waitlistize\Api\Services;
 final class EmbedRenderer {
 	public function shortcode( array|string $attributes = array() ): string {
 		$parsed = Attributes::shortcode( is_array( $attributes ) ? $attributes : array() );
-		return is_wp_error( $parsed ) ? $this->notice() : $this->render( $parsed['kind'], $parsed['attributes'] );
+		return is_wp_error( $parsed ) ? $this->notice() : $this->shell( $parsed['kind'], $parsed['attributes'] );
 	}
 
 	public function notice(): string {
 		return '<div class="waitlistize-embed waitlistize-notice"><p>' . esc_html( Services::error()->get_error_message() ) . '</p></div>';
+	}
+
+	/** Cache-safe shell: no API reads, expiring tickets or connection checks during page rendering. */
+	public function shell( string $kind, array $input ): string {
+		$attributes = Attributes::validate( $kind, $input );
+		if ( is_wp_error( $attributes ) ) {
+			return $this->notice();
+		}
+		$payload = wp_json_encode(
+			array(
+				'kind'       => $kind,
+				'attributes' => $attributes,
+			)
+		);
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- HMAC-signed public display configuration, not executable code.
+		$encoded   = rtrim( strtr( base64_encode( $payload ), '+/', '-_' ), '=' );
+		$signature = hash_hmac( 'sha256', $encoded, wp_salt( 'auth' ) . ':' . get_current_blog_id() );
+		wp_enqueue_script( 'waitlistize-embeds-public' );
+		wp_enqueue_style( 'waitlistize-embeds' );
+		wp_enqueue_style( 'waitlistize-booking' );
+		return '<div class="waitlistize-public-embed" data-endpoint="' . esc_url( rest_url( 'waitlistize/v1/public-embed' ) ) . '" data-config="' . esc_attr( $encoded . '.' . $signature ) . '"><p role="status" class="waitlistize-embed-loading">' . esc_html__( 'Loading…', 'waitlistize' ) . '</p></div>';
 	}
 
 	public function render( string $kind, array $input ): string {

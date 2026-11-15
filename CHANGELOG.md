@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-15
+
+- Render cache-safe placeholders for public booking and service embeds; hydrate them through fresh, non-cacheable WordPress REST requests instead of embedding short-lived signed booking capabilities in page HTML.
+- Recover expired booking capabilities without reloading the WordPress page, and let read-only booking requests renew existing access tokens when needed. Existing account binding and connection approval remain unchanged.
+- Retry transient GET failures with a limited retry path and a manual retry option. Booking-creating POST requests are never automatically repeated.
+- Add REST and browser regression coverage for signed embed hydration, page-cache compatibility and transient recovery.
+
 ## 0.2.0 — 2026-10-21
 
 - Native single/group booking from integrated W3, weekly navigation, backend-configured default resource, optional selector, consent and backend redirect.

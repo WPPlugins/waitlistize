@@ -7,6 +7,7 @@
 namespace Waitlistize\Api;
 
 use Waitlistize\Auth\Mutex;
+use Waitlistize\Auth\ConnectionManager;
 use Waitlistize\Auth\TokenStore;
 use WP_Error;
 
@@ -29,6 +30,17 @@ final class PublicBooking {
 		$create = null !== $body;
 		if ( ! ( $create ? 'bookings' === $endpoint : preg_match( '~\Aservices/[1-9][0-9]*(?:/(?:slots|occurrences))?\z~', $endpoint ) ) || array_diff_key( $query, array_flip( array( 'locale', 'date' ) ) ) ) {
 			return self::error( 'booking_parameters', 400 );
+		}
+		// Safe read requests may renew existing credentials before taking the transport mutex.
+		// Never repeat or auto-retry booking POST requests.
+		if ( ! $create ) {
+			$state = ( new TokenStore() )->read();
+			if ( in_array( $state['status'] ?? '', array( 'connected', 'offline' ), true ) && time() + 60 >= ( $state['expires_at'] ?? 0 ) ) {
+				$check = ( new ConnectionManager() )->check();
+				if ( is_wp_error( $check ) ) {
+					return $check;
+				}
+			}
 		}
 		$mutex = new Mutex();
 		return $mutex->run(

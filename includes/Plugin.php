@@ -24,6 +24,7 @@ final class Plugin {
 		add_action( 'admin_menu', array( new Menu(), 'register' ) );
 		add_action( 'rest_api_init', array( new ConnectionController(), 'register' ) );
 		add_action( 'rest_api_init', array( new \Waitlistize\Rest\PublicBookingController(), 'register' ) );
+		add_action( 'rest_api_init', array( new \Waitlistize\Rest\PublicEmbedController(), 'register' ) );
 		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- Five-minute checks renew 15-minute access tokens before expiry.
 		add_filter( 'cron_schedules', array( self::class, 'schedules' ) );
 		add_action( ConnectionManager::CRON, static fn () => ( new ConnectionManager() )->check() );
