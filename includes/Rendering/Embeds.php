@@ -12,6 +12,46 @@ final class Embeds {
 	public function register(): void {
 		wp_register_script( 'waitlistize-embeds-public', plugins_url( 'assets/js/embeds-public.js', WAITLISTIZE_FILE ), array( 'waitlistize-booking' ), WAITLISTIZE_VERSION . '-cache-safe', true );
 		wp_register_script( 'waitlistize-booking', plugins_url( 'assets/js/booking.js', WAITLISTIZE_FILE ), array(), WAITLISTIZE_VERSION . '-cache-safe', true );
+		wp_localize_script(
+			'waitlistize-booking',
+			'WaitlistizePublicStrings',
+			array(
+				'Choose a day and event                                      ' => __( 'Choose a day and event', 'waitlistize' ),
+				'Choose an event                                             ' => __( 'Choose an event', 'waitlistize' ),
+				'No events this week.                                        ' => __( 'No events this week.', 'waitlistize' ),
+				'No events on this day.                                      ' => __( 'No events on this day.', 'waitlistize' ),
+				'Choose a day and time                                       ' => __( 'Choose a day and time', 'waitlistize' ),
+				'Choose a day                                                ' => __( 'Choose a day', 'waitlistize' ),
+				'Choose a time                                               ' => __( 'Choose a time', 'waitlistize' ),
+				'Previous week                                               ' => __( 'Previous week', 'waitlistize' ),
+				'Next week                                                   ' => __( 'Next week', 'waitlistize' ),
+				'This week                                                   ' => __( 'This week', 'waitlistize' ),
+				'Time zone                                                   ' => __( 'Time zone', 'waitlistize' ),
+				'No dates this week.                                         ' => __( 'No dates this week.', 'waitlistize' ),
+				'No dates on this day.                                       ' => __( 'No dates on this day.', 'waitlistize' ),
+				'Loading…                                                    ' => __( 'Loading…', 'waitlistize' ),
+				'Continue                                                    ' => __( 'Continue', 'waitlistize' ),
+				'Guest details and consent                                   ' => __( 'Guest details and consent', 'waitlistize' ),
+				'Name                                                        ' => __( 'Name', 'waitlistize' ),
+				'Email                                                       ' => __( 'Email', 'waitlistize' ),
+				'Phone                                                       ' => __( 'Phone', 'waitlistize' ),
+				'Back                                                        ' => __( 'Back', 'waitlistize' ),
+				'Submit application                                          ' => __( 'Submit application', 'waitlistize' ),
+				'Submitting…                                                 ' => __( 'Submitting…', 'waitlistize' ),
+				'Confirmed.                                                  ' => __( 'Confirmed.', 'waitlistize' ),
+				'Pending approval.                                           ' => __( 'Pending approval.', 'waitlistize' ),
+				'Waitlisted.                                                 ' => __( 'Waitlisted.', 'waitlistize' ),
+				'Result                                                      ' => __( 'Result', 'waitlistize' ),
+				'Remaining                                                   ' => __( 'Remaining', 'waitlistize' ),
+				'Leave this field empty                                      ' => __( 'Leave this field empty', 'waitlistize' ),
+				'No active default resource is configured for this service.  ' => __( 'No active default resource is configured for this service.', 'waitlistize' ),
+				'Could not confirm the result. Check before submitting again.' => __( 'Could not confirm the result. Check before submitting again.', 'waitlistize' ),
+				'Check the highlighted fields.                               ' => __( 'Check the highlighted fields.', 'waitlistize' ),
+				'Unavailable. Please check the connection settings.          ' => __( 'Unavailable. Please check the connection settings.', 'waitlistize' ),
+				'Booking is temporarily unavailable.                         ' => __( 'Booking is temporarily unavailable.', 'waitlistize' ),
+				'Retry                                                       ' => __( 'Retry', 'waitlistize' ),
+			)
+		);
 		wp_register_style( 'waitlistize-booking', plugins_url( 'assets/css/booking.css', WAITLISTIZE_FILE ), array(), WAITLISTIZE_VERSION . '-weekly-group' );
 		wp_register_script( 'waitlistize-embeds-editor', plugins_url( 'assets/js/embeds-editor.js', WAITLISTIZE_FILE ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ), WAITLISTIZE_VERSION . '-default-resource', true );
 		wp_set_script_translations( 'waitlistize-embeds-editor', 'waitlistize' );

@@ -1,11 +1,11 @@
 /* Native L3/L4 consumer. No availability, status or resource allocation rules. */
 (() => {
 	'use strict';
-	const translations = {
+	const fallbackTranslations = {
 		hu: {
-			'Choose a day and event': 'Válassz napot és eseményt', 'Choose an event': 'Válassz eseményt',
+			'Choose a day and event': 'Válasszon napot és eseményt', 'Choose an event': 'Válasszon eseményt',
 			'No events this week.': 'Ezen a héten nincs választható esemény.', 'No events on this day.': 'Ezen a napon nincs választható esemény.',
-			'Choose a day and time': 'Válassz napot és időpontot', 'Choose a day': 'Válassz napot', 'Choose a time': 'Válassz időpontot',
+			'Choose a day and time': 'Válasszon napot és időpontot', 'Choose a day': 'Válasszon napot', 'Choose a time': 'Válasszon időpontot',
 			'Previous week': 'Előző hét', 'Next week': 'Következő hét', 'This week': 'Aktuális hét', 'Time zone': 'Időzóna',
 			'No dates this week.': 'Ezen a héten nincs választható időpont.', 'No dates on this day.': 'Ezen a napon nincs választható időpont.',
 			'Loading…': 'Betöltés…',
@@ -15,11 +15,11 @@
 			'Confirmed.': 'A foglalás visszaigazolva.', 'Pending approval.': 'A foglalás jóváhagyásra vár.',
 			'Waitlisted.': 'A jelentkezés várólistára került.', 'Result': 'Eredmény',
 			'Remaining': 'Szabad hely',
-			'Leave this field empty': 'Hagyd üresen ezt a mezőt',
+			'Leave this field empty': 'Hagyja üresen ezt a mezőt',
 			'No active default resource is configured for this service.': 'A szolgáltatáshoz nincs aktív alapértelmezett erőforrás beállítva.',
-			'Could not confirm the result. Check before submitting again.': 'Az eredmény nem igazolható. Újabb beküldés előtt ellenőrizd, létrejött-e a jelentkezés.',
-			'Check the highlighted fields.': 'Ellenőrizd a megjelölt mezőket.',
-			'Unavailable. Please check the connection settings.': 'Nem érhető el. Ellenőrizd a kapcsolódás beállításait.',
+			'Could not confirm the result. Check before submitting again.': 'Az eredményt nem sikerült visszaigazolni. Újabb beküldés előtt ellenőrizze, hogy beérkezett-e a jelentkezés.',
+			'Check the highlighted fields.': 'Ellenőrizze a megjelölt mezőket.',
+			'Unavailable. Please check the connection settings.': 'Nem érhető el. Ellenőrizze a kapcsolódási beállításokat.',
 		},
 		de: {
 			'Choose a day and event': 'Tag und Veranstaltung auswählen', 'Choose an event': 'Veranstaltung auswählen',
@@ -72,7 +72,10 @@
 		let selected;
 		let selectedDay;
 		let busy = false;
-		const t = (message) => translations[language]?.[message] || message;
+		const t = (message) => {
+			const translated = window.WaitlistizePublicStrings?.[message];
+			return translated && translated !== message ? translated : fallbackTranslations[language]?.[message] || message;
+		};
 		const node = (tag, text, attrs = {}) => {
 			const el = document.createElement(tag);
 			if (text !== undefined) el.textContent = text;

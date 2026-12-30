@@ -1,8 +1,8 @@
 /* Resolve public embeds after page-cache delivery; only GETs are retried. */
 (() => {
 	'use strict';
-	const strings = {
-		hu: ['A foglaló átmenetileg nem érhető el.', 'Újrapróbálás'],
+	const fallbackStrings = {
+		hu: ['A foglalás átmenetileg nem érhető el.', 'Újrapróbálkozás'],
 		de: ['Die Buchung ist vorübergehend nicht verfügbar.', 'Erneut versuchen'],
 		en: ['Booking is temporarily unavailable.', 'Retry'],
 	};
@@ -11,7 +11,13 @@
 		if (root.dataset.loading === 'true') return;
 		root.dataset.loading = 'true';
 		const locale = (document.documentElement.lang || 'en').slice(0, 2);
-		const [failure, retry] = strings[locale] || strings.en;
+		const fallback = fallbackStrings[locale] || fallbackStrings.en;
+		const failureSource = 'Booking is temporarily unavailable.';
+		const retrySource = 'Retry';
+		const failureTranslation = window.WaitlistizePublicStrings?.[failureSource];
+		const retryTranslation = window.WaitlistizePublicStrings?.[retrySource];
+		const failure = failureTranslation && failureTranslation !== failureSource ? failureTranslation : fallback[0];
+		const retry = retryTranslation && retryTranslation !== retrySource ? retryTranslation : fallback[1];
 		const status = () => root.querySelector('[role="status"]');
 		for (let attempt = 0; attempt < 3; attempt++) {
 			try {

@@ -3,7 +3,7 @@
  * Plugin Name: WAITLISTIZE
  * Plugin URI: https://waitlistize.com
  * Description: Native Waitlistize booking widgets and read-only administration with explicit account approval.
- * Version: 0.2.1
+ * Version: 0.2.2
  * Requires at least: 6.5
  * Requires PHP: 8.2
  * Author: Waitlistize
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WAITLISTIZE_VERSION', '0.2.1' );
+define( 'WAITLISTIZE_VERSION', '0.2.2' );
 define( 'WAITLISTIZE_FILE', __FILE__ );
 
 spl_autoload_register(

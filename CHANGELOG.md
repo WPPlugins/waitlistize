@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-12-27
+
+- Route public booking interface strings through the WordPress translation domain so installed language packs can override them; update the Hungarian fallback copy to formal address.
+
 ## 0.2.1 — 2026-11-15
 
 - Render cache-safe placeholders for public booking and service embeds; hydrate them through fresh, non-cacheable WordPress REST requests instead of embedding short-lived signed booking capabilities in page HTML.
